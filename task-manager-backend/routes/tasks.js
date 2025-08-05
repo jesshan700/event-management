@@ -16,7 +16,18 @@ router.post("/", (req, res) => {
   const sql = "INSERT INTO tasks (title, description, priority, due_date) VALUES (?, ?, ?, ?)";
   db.query(sql, [title, description, priority, due_date], (err, result) => {
     if (err) return res.status(500).json({ error: err });
-    res.status(201).json({ id: result.insertId, message: "Task created" });
+    // Return the full task data
+    const newTask = {
+      id: result.insertId,
+      title,
+      description,
+      priority,
+      due_date,
+      status: "pending",
+      created_at: new Date(),
+      updated_at: new Date()
+    };
+    res.status(201).json(newTask);
   });
 });
 
